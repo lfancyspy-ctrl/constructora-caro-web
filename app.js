@@ -2,7 +2,7 @@
   "use strict";
   const C = window.CARO_CONFIG || {};
   const CATEGORIAS = ["Casas", "Piscinas", "Quinchos", "Galpones", "Otros"];
-  const COLOR = { Casas: "var(--casas)", Piscinas: "var(--piscinas)", Quinchos: "var(--quinchos)", Galpones: "var(--galpones)", Otros: "var(--otros)", Todos: "var(--petroleo)" };
+  const COLOR = { Casas: "var(--casas)", Piscinas: "var(--piscinas)", Quinchos: "var(--quinchos)", Galpones: "var(--galpones)", Otros: "var(--otros)", Todos: "var(--marino)" };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -126,7 +126,7 @@
       : `<p class="vacio">Este proyecto todavía no tiene fotos.</p>`;
     $$("#galeria button").forEach((b) => b.addEventListener("click", () => abrirVisor(+b.dataset.i)));
     $(".js-wa-proyecto").href = waLink(`Hola, vi el proyecto "${p.nombre}" en su página y quiero algo parecido.`);
-    document.title = p.nombre + " · Constructora Caro";
+    document.title = p.nombre + " · Farías Caro Constructora";
     $("#proyectos").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     $("#detTitulo").focus({ preventScroll: true });
   }
@@ -135,7 +135,7 @@
     proyectoActual = null;
     $("#vistaDetalle").hidden = true;
     $("#vistaLista").hidden = false;
-    document.title = "Constructora Caro · Casas, piscinas, quinchos y galpones en Olmué";
+    document.title = "Farías Caro Constructora · Casas, piscinas, quinchos y galpones en Olmué";
   }
 
   $("#btnVolver").addEventListener("click", () => {

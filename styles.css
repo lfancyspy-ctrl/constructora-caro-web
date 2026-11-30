@@ -1,18 +1,19 @@
 /* =====================================================================
    Constructora Caro — estilos
-   Base sobria (petróleo profundo + blanco cálido) y un color por cada
+   Base sobria (azul marino y gris del logo) y un color por cada
    especialidad: teja (casas), agua (piscinas), fuego (quinchos),
    follaje (galpones). El color siempre dice de qué tipo de obra se trata.
    ===================================================================== */
 :root {
-  --petroleo: #0F2E3A;
-  --petroleo-2: #17414F;
-  --petroleo-3: #24596A;
-  --papel: #FAFAF7;
-  --niebla: #EEF1EF;
-  --tinta: #13232A;
-  --gris: #56656B;
-  --linea: #D5DCDA;
+  --marino: #272E72;      /* azul del logo */
+  --marino-osc: #1B2055;  /* secciones oscuras */
+  --marino-noche: #12163B;/* pie */
+  --gris-logo: #878C94;   /* gris del logo */
+  --papel: #FAFAFC;
+  --niebla: #EEF0F5;
+  --tinta: #161B3A;
+  --gris: #5B6170;
+  --linea: #D7DBE4;
 
   /* especialidades: fuerte / suave */
   --casas: #B8432F;     --casas-s: #F6DCD3;
@@ -44,6 +45,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; border-radius: 3px; }
+.cabecera :focus-visible, .formulario :focus-visible { outline-color: var(--piscinas); }
 
 .saltar { position: absolute; left: -9999px; }
 .saltar:focus { left: 16px; top: 16px; z-index: 100; background: #fff; padding: 8px 12px; }
@@ -58,29 +60,18 @@ button { font: inherit; color: inherit; }
 }
 .btn svg { width: 22px; height: 22px; flex: none; }
 .btn:active { transform: translateY(1px); }
-.btn--sol { background: var(--sol); color: var(--petroleo); }
+.btn--sol { background: var(--sol); color: var(--marino); }
 .btn--sol:hover { background: #FFC85E; }
 .btn--linea { border-color: rgba(255,255,255,.55); color: #fff; }
 .btn--linea:hover { background: rgba(255,255,255,.1); border-color: #fff; }
 .btn--teja { background: var(--casas); color: #fff; }
 .btn--teja:hover { background: #9E3624; }
-.btn--blanco { background: #fff; color: var(--petroleo); }
+.btn--blanco { background: #fff; color: var(--marino); }
 .btn--blanco:hover { background: var(--niebla); }
 
 /* ---------- Marca ---------- */
-.marca { position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--petroleo); padding-bottom: 7px; }
-.marca__nombre {
-  font-size: 34px; line-height: 1; font-weight: 880;
-  font-stretch: 125%; font-variation-settings: "wdth" 125;
-  letter-spacing: -.02em;
-}
-.marca__sub { font-size: 12px; line-height: 1.15; color: var(--gris); font-weight: 500; }
-.marca__franjas { position: absolute; left: 0; bottom: 0; display: flex; gap: 3px; width: 86px; }
-.marca__franjas i { flex: 1; height: 4px; border-radius: 2px; }
-.marca__franjas i:nth-child(1) { background: var(--casas); }
-.marca__franjas i:nth-child(2) { background: var(--piscinas); }
-.marca__franjas i:nth-child(3) { background: var(--quinchos); }
-.marca__franjas i:nth-child(4) { background: var(--galpones); }
+.marca { display: flex; align-items: center; text-decoration: none; }
+.marca img { height: 48px; width: auto; display: block; }
 
 /* ---------- Cabecera ---------- */
 .cabecera {
@@ -105,7 +96,7 @@ button { font: inherit; color: inherit; }
   padding: clamp(48px, 7vw, 96px) var(--borde) clamp(56px, 8vw, 110px);
   isolation: isolate;
   /* si el navegador no puede animar el agua, queda este degradado */
-  background: linear-gradient(160deg, #0E3442 0%, #155F78 55%, #1A7FA8 100%);
+  background: linear-gradient(160deg, #1B2055 0%, #1D4C8C 55%, #1A7FA8 100%);
   color: #fff;
 }
 /* agua animada (agua.js) */
@@ -114,8 +105,8 @@ button { font: inherit; color: inherit; }
 .portada::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(8,30,39,.80) 0%, rgba(8,30,39,.45) 45%, rgba(8,30,39,.05) 100%),
-    linear-gradient(0deg, rgba(8,30,39,.45) 0%, transparent 30%);
+    linear-gradient(90deg, rgba(17,21,58,.80) 0%, rgba(17,21,58,.45) 45%, rgba(17,21,58,.05) 100%),
+    linear-gradient(0deg, rgba(17,21,58,.45) 0%, transparent 30%);
 }
 .portada__lugar { margin: 0 0 18px; font-weight: 600; color: var(--sol); font-size: 16px; }
 .portada__titulo {
@@ -150,7 +141,7 @@ button { font: inherit; color: inherit; }
 @keyframes entrar { to { opacity: 1; transform: none; } }
 .collage__sello {
   position: absolute; left: -28px; bottom: 36px;
-  background: var(--sol); color: var(--petroleo);
+  background: var(--sol); color: var(--marino);
   border-radius: 16px; padding: 16px 20px; max-width: 200px;
   box-shadow: 0 18px 36px -14px rgba(0,0,0,.5);
   opacity: 0; animation: entrar .7s .5s cubic-bezier(.2,.7,.2,1) forwards;
@@ -167,7 +158,7 @@ button { font: inherit; color: inherit; }
   line-height: .95; font-weight: 840;
   font-stretch: 116%; font-variation-settings: "wdth" 116;
   letter-spacing: -.025em;
-  color: var(--petroleo);
+  color: var(--marino);
 }
 .seccion__bajada { margin: 0; color: var(--gris); max-width: 42ch; font-size: 17px; }
 
@@ -199,7 +190,7 @@ button { font: inherit; color: inherit; }
 .proyectos { background: var(--niebla); }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 44px; }
 .filtro {
-  --c: var(--petroleo);
+  --c: var(--marino);
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 42px; padding: 0 16px; border-radius: 999px;
   border: 1.5px solid var(--linea); background: #fff; cursor: pointer; font-weight: 600; font-size: 15px;
@@ -271,17 +262,17 @@ button { font: inherit; color: inherit; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .volver {
   background: #fff; border: 1.5px solid var(--linea); border-radius: 999px; padding: 10px 18px; margin-bottom: 28px; cursor: pointer;
-  font-weight: 650; color: var(--petroleo);
+  font-weight: 650; color: var(--marino);
 }
-.volver:hover { border-color: var(--petroleo); }
+.volver:hover { border-color: var(--marino); }
 .volver::before { content: "‹  "; }
 .detalle__cabeza { max-width: 70ch; margin-bottom: 36px; }
 .detalle__cat {
   display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px;
-  background: var(--c, var(--petroleo)); color: #fff; font-weight: 700; font-size: 14px;
+  background: var(--c, var(--marino)); color: #fff; font-weight: 700; font-size: 14px;
 }
 .detalle__titulo { margin: 0 0 8px; font-size: clamp(38px, 5vw, 64px); line-height: .98; font-weight: 840;
-  font-stretch: 116%; font-variation-settings: "wdth" 116; letter-spacing: -.02em; color: var(--petroleo); }
+  font-stretch: 116%; font-variation-settings: "wdth" 116; letter-spacing: -.02em; color: var(--marino); }
 .detalle__titulo:focus { outline: none; }
 .detalle__lugar { margin: 0; color: var(--gris); }
 .detalle__desc { margin: 18px 0 0; white-space: pre-line; }
@@ -296,7 +287,7 @@ button { font: inherit; color: inherit; }
 .galeria .sinfoto { aspect-ratio: 4/3; }
 
 .detalle__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 48px; padding: 28px 32px; border-radius: 18px; background: #fff; }
-.detalle__cta p { margin: 0; font-size: 24px; font-weight: 760; color: var(--petroleo); }
+.detalle__cta p { margin: 0; font-size: 24px; font-weight: 760; color: var(--marino); }
 
 /* ---------- Proceso ---------- */
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: paso; }
@@ -314,7 +305,7 @@ button { font: inherit; color: inherit; }
 .pasos li:nth-child(2) .paso__num { background: var(--quinchos); }
 .pasos li:nth-child(3) .paso__num { background: var(--casas); }
 .pasos li:nth-child(4) .paso__num { background: var(--galpones); }
-.pasos h3 { margin: 0 0 8px; font-size: 21px; font-weight: 760; color: var(--petroleo); }
+.pasos h3 { margin: 0 0 8px; font-size: 21px; font-weight: 760; color: var(--marino); }
 .pasos p { margin: 0; color: var(--gris); font-size: 16px; max-width: 30ch; }
 
 /* ---------- Empresa ---------- */
@@ -325,14 +316,14 @@ button { font: inherit; color: inherit; }
 .cifras div:nth-child(1) { --c: var(--casas); }
 .cifras div:nth-child(2) { --c: var(--piscinas); }
 .cifras div:nth-child(3) { --c: var(--galpones); }
-.cifras strong { display: block; font-size: 38px; line-height: 1; font-weight: 870; color: var(--petroleo); font-stretch: 118%; font-variation-settings: "wdth" 118; }
+.cifras strong { display: block; font-size: 38px; line-height: 1; font-weight: 870; color: var(--marino); font-stretch: 118%; font-variation-settings: "wdth" 118; }
 .cifras span { font-size: 14px; color: var(--gris); font-weight: 600; }
-.empresa__texto h3 { margin: 0 0 10px; font-size: 21px; font-weight: 760; color: var(--petroleo); }
+.empresa__texto h3 { margin: 0 0 10px; font-size: 21px; font-weight: 760; color: var(--marino); }
 .empresa__texto h3 + p { margin: 0 0 36px; color: #304047; max-width: 60ch; }
 .valores { margin: 0; display: grid; gap: 0; background: #fff; border-radius: 16px; padding: 6px 22px; }
 .valores > div { padding: 14px 0; display: grid; grid-template-columns: 210px 1fr; gap: 16px; }
 .valores > div + div { border-top: 1px solid var(--linea); }
-.valores dt { font-weight: 720; color: var(--petroleo); }
+.valores dt { font-weight: 720; color: var(--marino); }
 .valores dd { margin: 0; color: var(--gris); font-size: 15px; }
 
 /* ---------- Llamado ---------- */
@@ -348,7 +339,7 @@ button { font: inherit; color: inherit; }
 .llamado .btn { grid-column: 2; grid-row: 1 / 3; }
 
 /* ---------- Contacto ---------- */
-.contacto { background: var(--petroleo); color: #fff; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px 64px; }
+.contacto { background: var(--marino-osc); color: #fff; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px 64px; }
 .contacto .seccion__titulo { color: #fff; }
 .contacto__intro { margin: 16px 0 32px; color: rgba(255,255,255,.8); }
 .datos { list-style: none; padding: 0; margin: 0; }
@@ -360,7 +351,7 @@ button { font: inherit; color: inherit; }
 
 .formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: start;
   background: #fff; color: var(--tinta); padding: 30px; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
-.formulario__titulo { grid-column: 1 / -1; margin: 0 0 4px; font-size: 24px; font-weight: 780; color: var(--petroleo); }
+.formulario__titulo { grid-column: 1 / -1; margin: 0 0 4px; font-size: 24px; font-weight: 780; color: var(--marino); }
 .formulario label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
 .formulario input:not([type="radio"]), .formulario textarea {
   font: inherit; font-weight: 400; padding: 12px 14px; border: 1.5px solid var(--linea); border-radius: 10px; background: var(--papel); color: var(--tinta); width: 100%;
@@ -380,12 +371,11 @@ button { font: inherit; color: inherit; }
 .mapa iframe { width: 100%; height: 340px; border: 0; border-radius: 18px; }
 
 /* ---------- Pie ---------- */
-.pie { background: #0A2029; color: rgba(255,255,255,.7); padding: 48px var(--borde) 100px; font-size: 15px;
+.pie { background: var(--marino-noche); color: rgba(255,255,255,.7); padding: 48px var(--borde) 100px; font-size: 15px;
   display: grid; grid-template-columns: auto 1fr auto; gap: 24px 64px; align-items: start; }
 .pie p { margin: 0 0 4px; }
 .pie a { color: #fff; }
-.pie__marca { position: relative; color: #fff; padding-bottom: 8px; }
-.pie__marca .marca__franjas { width: 100%; }
+.pie__marca img { height: 54px; width: auto; display: block; }
 .pie__copy { align-self: end; font-size: 13px; }
 
 /* ---------- WhatsApp flotante ---------- */
@@ -398,7 +388,7 @@ button { font: inherit; color: inherit; }
 .wa-flotante svg { width: 32px; height: 32px; }
 
 /* ---------- Visor ---------- */
-.visor { position: fixed; inset: 0; z-index: 90; background: #081A21; display: grid;
+.visor { position: fixed; inset: 0; z-index: 90; background: #0D1030; display: grid;
   grid-template-columns: 64px 1fr 64px; align-items: center; }
 .visor[hidden] { display: none; }
 .visor__fig { margin: 0; display: grid; justify-items: center; gap: 12px; grid-column: 2; }
@@ -416,7 +406,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 960px) {
   .portada { grid-template-columns: 1fr; }
-  .portada::before { background: linear-gradient(180deg, rgba(8,30,39,.78) 0%, rgba(8,30,39,.5) 55%, rgba(8,30,39,.2) 100%); }
+  .portada::before { background: linear-gradient(180deg, rgba(17,21,58,.78) 0%, rgba(17,21,58,.5) 55%, rgba(17,21,58,.2) 100%); }
   .collage { max-height: none; aspect-ratio: 16 / 11; }
   .collage__sello { left: 14px; bottom: 14px; }
   .empresa { grid-template-columns: 1fr; gap: 40px; }
@@ -450,7 +440,7 @@ button { font: inherit; color: inherit; }
   .visor { grid-template-columns: 0 1fr 0; }
   .visor__nav { position: absolute; bottom: 12px; height: auto; font-size: 44px; padding: 8px 20px; }
   .visor__nav--ant { left: 0; } .visor__nav--sig { right: 0; }
-  .marca__nombre { font-size: 28px; }
+  .marca img { height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

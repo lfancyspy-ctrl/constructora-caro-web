@@ -47,8 +47,8 @@
 
       // Profundidad: más oscuro abajo a la izquierda, más claro arriba a la derecha
       float prof = clamp(uv.y * 0.55 + uv.x * 0.45, 0.0, 1.0);
-      vec3 hondo  = vec3(0.055, 0.250, 0.320);  // #0E4052
-      vec3 bajo   = vec3(0.110, 0.560, 0.720);  // #1C8FB8
+      vec3 hondo  = vec3(0.090, 0.150, 0.360);  // #17265C
+      vec3 bajo   = vec3(0.100, 0.470, 0.720);  // #1A78B8
       vec3 brillo = vec3(0.780, 0.950, 1.000);  // #C7F2FF
 
       vec3 col = mix(hondo, bajo, prof);
