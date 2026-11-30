@@ -66,6 +66,7 @@
 
   // ---------------- Filtros
   function pintarFiltros() {
+    if (!proyectos.length) { $("#filtros").innerHTML = ""; return; }
     const presentes = CATEGORIAS.filter((c) => proyectos.some((p) => p.categoria === c));
     const lista = ["Todos", ...presentes];
     $("#filtros").innerHTML = lista.map((c) => {
