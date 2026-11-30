@@ -221,13 +221,18 @@
   }
 
   // ---------------- Inicio
+  let fallo = false;
   cargar()
-    .catch((e) => { console.error("No se pudieron cargar los proyectos:", e); proyectos = []; })
+    .catch((e) => { console.error("No se pudieron cargar los proyectos:", e); proyectos = []; fallo = true; })
     .finally(() => {
       pintarFotosPortada();
       pintarFiltros();
       pintarCarpetas();
-      if (!proyectos.length) $("#carpetas").innerHTML = `<p class="vacio">No pudimos cargar los proyectos en este momento. Recarga la página o <a href="${waLink("Hola, quiero ver sus proyectos")}" target="_blank" rel="noopener">pídenos fotos por WhatsApp</a>.</p>`;
+      if (!proyectos.length) {
+        $("#carpetas").innerHTML = fallo
+          ? `<p class="vacio">No pudimos cargar los proyectos en este momento. Recarga la página o <a href="${waLink("Hola, quiero ver sus proyectos")}" target="_blank" rel="noopener">pídenos fotos por WhatsApp</a>.</p>`
+          : `<p class="vacio">Estamos subiendo las fotos de nuestras obras. Mientras, <a href="${waLink("Hola, quiero ver fotos de sus proyectos")}" target="_blank" rel="noopener">pídenos fotos por WhatsApp</a> o revisa nuestro <a href="${C.instagram}" target="_blank" rel="noopener">Instagram</a>.</p>`;
+      }
       ruta();
     });
 })();
