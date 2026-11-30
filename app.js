@@ -208,16 +208,26 @@
 
   // ---------------- Fotos reales en la portada y en las tarjetas de servicios
   const cssUrl = (u) => `url("${String(u).replace(/"/g, "%22")}")`;
+  // Fotos de obras reales que se usan mientras no haya proyectos cargados en la app
+  const RESPALDO_COLLAGE = ["img/piscina-deck.jpg", "img/galpon-verde.jpg", "img/casa-estructura.jpg"];
+  const RESPALDO_SERVICIO = {
+    Casas: "img/casa-estructura.jpg",
+    Piscinas: "img/piscina-deck.jpg",
+    Quinchos: "img/casa-terminaciones.jpg",
+    Galpones: "img/galpon-verde.jpg",
+  };
   function pintarFotosPortada() {
-    // Collage: una portada por categoría distinta, luego las que falten
+    // Collage: una portada por categoría distinta, luego las que falten, y al final las de respaldo
     const conFoto = proyectos.filter((p) => portadaDe(p));
     const elegidas = [];
     CATEGORIAS.forEach((c) => { const p = conFoto.find((x) => x.categoria === c); if (p) elegidas.push(p); });
     conFoto.forEach((p) => { if (!elegidas.includes(p)) elegidas.push(p); });
-    $$(".collage__foto").forEach((el, i) => { if (elegidas[i]) el.style.backgroundImage = cssUrl(portadaDe(elegidas[i])); });
+    const urls = elegidas.map(portadaDe).concat(RESPALDO_COLLAGE);
+    $$(".collage__foto").forEach((el, i) => { if (urls[i]) el.style.backgroundImage = cssUrl(urls[i]); });
     $$(".servicio__foto").forEach((el) => {
       const p = conFoto.find((x) => x.categoria === el.dataset.cat);
-      if (p) el.style.backgroundImage = cssUrl(portadaDe(p));
+      const u = p ? portadaDe(p) : RESPALDO_SERVICIO[el.dataset.cat];
+      if (u) el.style.backgroundImage = cssUrl(u);
     });
   }
 

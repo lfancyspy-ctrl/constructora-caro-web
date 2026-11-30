@@ -103,11 +103,19 @@ button { font: inherit; color: inherit; }
   position: relative; overflow: hidden;
   display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center;
   padding: clamp(48px, 7vw, 96px) var(--borde) clamp(56px, 8vw, 110px);
-  background:
-    radial-gradient(1200px 600px at 85% 10%, rgba(26,127,168,.35), transparent 60%),
-    radial-gradient(900px 500px at 0% 100%, rgba(184,67,47,.22), transparent 60%),
-    var(--petroleo);
+  isolation: isolate;
+  /* si el navegador no puede animar el agua, queda este degradado */
+  background: linear-gradient(160deg, #0E3442 0%, #155F78 55%, #1A7FA8 100%);
   color: #fff;
+}
+/* agua animada (agua.js) */
+.agua { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -2; }
+/* velo para que el texto se lea bien sobre el agua */
+.portada::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8,30,39,.80) 0%, rgba(8,30,39,.45) 45%, rgba(8,30,39,.05) 100%),
+    linear-gradient(0deg, rgba(8,30,39,.45) 0%, transparent 30%);
 }
 .portada__lugar { margin: 0 0 18px; font-weight: 600; color: var(--sol); font-size: 16px; }
 .portada__titulo {
@@ -408,6 +416,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 960px) {
   .portada { grid-template-columns: 1fr; }
+  .portada::before { background: linear-gradient(180deg, rgba(8,30,39,.78) 0%, rgba(8,30,39,.5) 55%, rgba(8,30,39,.2) 100%); }
   .collage { max-height: none; aspect-ratio: 16 / 11; }
   .collage__sello { left: 14px; bottom: 14px; }
   .empresa { grid-template-columns: 1fr; gap: 40px; }
